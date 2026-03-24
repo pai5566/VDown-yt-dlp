@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Configuration and Temp files
+config.json
+*.sqlite
+*.cookie
+*.part
+*.ytdl
+
+# Downloaded Media
+downloads/
+*.mp4
+*.webm
+*.m4a
+*.vtt

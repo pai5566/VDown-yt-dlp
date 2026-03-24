@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视频下载器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" fill="url(#g1)"/>
+          <path d="M2 17l10 5 10-5" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M2 12l10 5 10-5" stroke="url(#g3)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="g1" x1="2" y1="7" x2="22" y2="7" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+            <linearGradient id="g2" x1="2" y1="17" x2="22" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+            <linearGradient id="g3" x1="2" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">VDown</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" id="nav-download" onclick="switchTab('download')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>下载</span>
+      </button>
+      <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+        <span>设置</span>
+      </button>
+      <button class="nav-item" id="nav-about" onclick="switchTab('about')">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>关于</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="open-folder-btn" onclick="openFolder()" title="打开下载目录">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        打开目录
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Download Tab -->
+    <section id="tab-download" class="tab active">
+      <div class="input-section">
+        <div class="input-wrap">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <input type="text" id="url-input" class="url-input" placeholder="粘贴 YouTube / B站 / 其他视频链接…" autocomplete="off" onkeydown="if(event.key==='Enter') fetchInfo()">
+          <button class="paste-btn" onclick="pasteUrl()" title="粘贴">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+        <button class="fetch-btn" id="fetch-btn" onclick="fetchInfo()">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          获取信息
+        </button>
+      </div>
+
+      <div class="stats-bar">
+        <span id="task-count">共 0 个任务</span>
+        <div class="stats-right">
+          <span id="done-count" class="stat-chip done">✓ 完成 0</span>
+          <span id="downloading-count" class="stat-chip downloading">↓ 下载中 0</span>
+          <span id="error-count" class="stat-chip error">✕ 失败 0</span>
+          <button class="clear-btn" onclick="clearDone()">清除完成</button>
+        </div>
+      </div>
+
+      <div class="queue" id="queue">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <p>粘贴视频链接，开始下载</p>
+          <p class="empty-sub">支持 YouTube、B站、Twitter/X、抖音等 1000+ 平台</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="tab-settings" class="tab">
+      <div class="settings-container">
+        <h2 class="settings-title">设置</h2>
+
+        <div class="settings-card">
+          <div class="settings-row">
+            <div>
+              <div class="setting-label">读取浏览器 Cookies</div>
+              <div class="setting-desc">Chrome 运行时文件被锁定，建议改用下方文件上传</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <select id="cookies-browser" class="setting-select" style="width:120px;flex-shrink:0">
+                <option value="">不使用</option>
+                <option value="chrome">Chrome</option>
+                <option value="edge">Edge</option>
+              </select>
+              <button class="fetch-btn" id="sync-btn" style="height:36px;font-size:12px;padding:0 12px;box-shadow:none;background:var(--purple-gradient);flex-shrink:0" onclick="syncBrowserCookies()">
+                一键同步 (推荐)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div>
+            <div class="setting-label">📄 Cookies 文件（推荐方式）</div>
+            <div class="setting-desc" style="margin-top:4px">直接上传从浏览器导出的 cookies 文件，文件名随意，完全绕过文件锁。</div>
+            <details style="margin-top:8px">
+              <summary style="cursor:pointer;font-size:11.5px;color:var(--purple);user-select:none">如何导出 cookies 文件？</summary>
+              <div class="setting-desc" style="margin-top:6px;line-height:1.9">
+                1. Chrome 安装扩展 <b>Get cookies.txt LOCALLY</b><br>
+                2. 打开 youtube.com 并登录 Google 账号<br>
+                3. 点扩展图标 → 点 Export → 文件下载到电脑<br>
+                4. 点下方按钮选择该文件（名称无所谓）
+              </div>
+            </details>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+            <input type="file" id="cookie-file-input" style="display:none" onchange="uploadCookieFile(this)">
+            <button class="fetch-btn" style="height:36px;font-size:12.5px;padding:0 16px;box-shadow:none;flex-shrink:0" onclick="document.getElementById('cookie-file-input').click()">
+              <svg viewBox="0 0 24 24" fill="none" style="width:14px;height:14px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              选择 Cookies 文件
+            </button>
+            <span id="cookie-file-label" style="font-size:12px;color:var(--text-3)">未选择</span>
+            <input type="hidden" id="cookie-file">
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-row">
+            <div>
+              <div class="setting-label">代理设置</div>
+              <div class="setting-desc">用于访问 YouTube 等网站（例：http://127.0.0.1:7890）</div>
+            </div>
+            <input type="text" id="proxy-input" class="setting-input" placeholder="留空则不使用代理">
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-row">
+            <div>
+              <div class="setting-label">默认画质</div>
+              <div class="setting-desc">每次获取视频时预先选中的画质</div>
+            </div>
+            <select id="default-quality" class="setting-select">
+              <option value="bestvideo+bestaudio/best">最高画质</option>
+              <option value="bestvideo[height&lt;=1080]+bestaudio/best[height&lt;=1080]">1080p</option>
+              <option value="bestvideo[height&lt;=720]+bestaudio/best[height&lt;=720]">720p</option>
+              <option value="bestvideo[height&lt;=480]+bestaudio/best[height&lt;=480]">480p</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-card info-card">
+          <div class="settings-row" style="align-items: flex-end;">
+            <div style="flex:1">
+              <div class="setting-label">下载目录</div>
+              <input type="text" id="download-dir-input" class="setting-input mt" style="width:100%" placeholder="例如: D:\Downloads\Videos">
+            </div>
+            <button class="fetch-btn" style="height:38px;margin-bottom:2px;box-shadow:none;background:var(--green-gradient)" onclick="saveSettings()">保存</button>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Tab -->
+    <section id="tab-about" class="tab">
+      <div class="about-container">
+        <div class="about-logo">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="url(#ag1)"/>
+            <path d="M2 17l10 5 10-5" stroke="url(#ag2)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M2 12l10 5 10-5" stroke="url(#ag3)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="ag1" x1="2" y1="7" x2="22" y2="7" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+              <linearGradient id="ag2" x1="2" y1="17" x2="22" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+              <linearGradient id="ag3" x1="2" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+            </defs>
+          </svg>
+          <h1>VDown 视频下载器</h1>
+          <p class="about-version">v1.0.0 · 手搓版</p>
+        </div>
+        <div class="about-desc">
+          <p>基于 <strong>yt-dlp</strong> 引擎，支持 YouTube、B站、Twitter/X、抖音、TikTok 等 1000+ 平台。</p>
+          <p>使用 Python Flask 构建后端，纯原生 HTML/CSS/JS 前端，零框架依赖。</p>
+        </div>
+        <div class="about-deps">
+          <div class="dep-item"><span class="dep-dot"></span>yt-dlp</div>
+          <div class="dep-item"><span class="dep-dot"></span>Flask</div>
+          <div class="dep-item"><span class="dep-dot"></span>FFmpeg (推荐安装)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Format Picker Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-thumb-wrap">
+          <img id="modal-thumb" src="" alt="">
+        </div>
+        <div class="modal-meta">
+          <h3 id="modal-title"></h3>
+          <div class="modal-info">
+            <span id="modal-uploader"></span>
+            <span id="modal-duration"></span>
+            <span id="modal-platform" class="platform-badge"></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <label class="modal-label">选择画质 / 格式</label>
+        <div class="format-list" id="format-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">取消</button>
+        <button class="btn-download" id="btn-download" onclick="startDownload()">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          开始下载
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <p>正在获取视频信息…</p>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
